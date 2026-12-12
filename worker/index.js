@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 
-export const VERSION = '6.84.0';
+export const VERSION = '6.85.0';
 export const BASELINE_BLOB = 'ee0c1d906375c7d34ebc3046719abef10d42c7ae';
 export const CORE_START = 'function e(){if(window.__genericFashionAutoPagerV641)return;';
 export const REALTIME_GUARD = 'if(/^search\\.yahoo\\.co\\.jp$/i.test(location.hostname)&&/^\\/realtime\\/search\\/?$/i.test(location.pathname))return;';
@@ -190,6 +190,7 @@ export async function buildUserscript() {
   header = header.replace('// @description  ', '// @description  Googleの追加ページで、映画などの検索結果の見出し・説明・評価・画像が右端に重なる問題を修正。');
   header = header.replace('// @description  ', '// @description  Google検索の追加ページで、別ページの折りたたみが閉じる問題、注釈リンクの再読み込み、読み上げ用の説明の取り違えを修正。');
   header = header.replace('// @description  ', '// @description  Google検索で結果が残っていないページに区切りだけを追加し、次ページがないのに先読みする問題を修正。');
+  header = header.replace('// @description  ', '// @description  Googleの店舗検索で写真や地図の前に通常の検索結果が一瞬表示される現象を軽減。AI概要と一緒に店舗情報が消える問題を修正。');
   const output = `${header}\n\n${googleCleanup.trim()}\n${module.trim()}\n${gallery.trim()}\n${body}`;
   new Function(output);
   return output;

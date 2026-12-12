@@ -4,7 +4,8 @@ set -euo pipefail
 project_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 release_version="${1:-}"
 test "$project_dir" = /workspace/sites/android-autopager-update
-test "$release_version" = 6.84.0
+test "$release_version" = 6.85.0
+test "$(git -C "$project_dir" hash-object Android_Generic_AutoPager_v6.84.js)" = ba4bdc32b8de8001d24051787179bd49f2331548
 test "$(git -C "$project_dir" remote get-url origin)" = https://github.com/hiro191u3n2/android-autopager-update.git
 test "$(git -C "$project_dir" branch --show-current)" = main
 test "$(git -C "$project_dir" hash-object Android_Generic_AutoPager_v6.44.js)" = ee0c1d906375c7d34ebc3046719abef10d42c7ae
@@ -57,6 +58,8 @@ node "$project_dir/tests/test_google_no_diagnostics.mjs"
 node "$project_dir/tests/test_google_import_staging.mjs"
 node "$project_dir/tests/test_google_mobile_cleanup.mjs"
 node "$project_dir/tests/test_google_first_paint.mjs"
+node "$project_dir/tests/test_google_local_cleanup.mjs"
+node "$project_dir/tests/test_google_local_preview.mjs"
 node "$project_dir/tests/test_yahoo_realtime.mjs"
 node "$project_dir/tests/test_fashion_performance.mjs"
 node "$project_dir/tests/test_cityhill_gallery.mjs"

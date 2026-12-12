@@ -114,6 +114,13 @@ try{
     ['location band itself can own the taw boundary ID',{kind:'css',selfTaw:true}],
     ['nested jsaction wrappers do not become the overflow menu',{kind:'use',nestedMenu:true}],
   ])await scenario(name,async()=>{const run=await setup(spec);await noFlash(run,{loading:true});await run.context.close();});
+  await scenario('slow initial layout does not defer the rest of a short header to a timer',async()=>{
+    // Model a device on which each sampled operation spans eight milliseconds.
+    // The fixture already delays zero-delay timers to expose a premature yield.
+    const slow = '(() => {const now=performance.now.bind(performance);let elapsed=0;performance.now=()=>now()+(elapsed+=8);})();';
+    const run=await setup({nestedMenu:true},slow+'\n'+current);
+    try { await noFlash(run,{loading:true}); } finally { await run.context.close(); }
+  });
   await scenario('dynamic notice insertion is hidden by the next rendering opportunity',async()=>{
     const run=await setup({notices:false,pause:false});
     const since=await run.page.evaluate(markup=>{const start=window.__paintSamples.length;document.querySelector('#main').insertAdjacentHTML('beforebegin',markup);return start;},'<div id="taw">'+location()+'</div>'+correction+ai);

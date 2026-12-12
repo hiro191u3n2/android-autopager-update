@@ -14,6 +14,7 @@ var pruneGenericGoogleFeaturedProductsV672;
   const ACTIVE = 'data-generic-google-cleanup-active-v648';
   const STYLE_ID = 'generic-google-cleanup-style-v648';
   const SHIELD = 'data-generic-google-cleanup-shield-v648';
+  const LOCAL_PENDING = 'data-generic-google-local-pending';
   const BOUNDARY = 'html,body,main,#rso,#search,#main,#center_col,#taw,#topstuff,[role="main"]';
   // .g and .tF2Cxc are reused for UI wrappers on mobile; only real linked
   // result headings protect a result card. Notices can precede #search/#rso.
@@ -36,6 +37,7 @@ var pruneGenericGoogleFeaturedProductsV672;
   const INPUT_SCOPE = 'input,textarea,select,[contenteditable]:not([contenteditable="false"]),[role="searchbox"],[role="combobox"],[role="listbox"],[role="option"]';
   const EDITOR = 'input:not([type="hidden"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]),textarea,[contenteditable]:not([contenteditable="false"]),[role="searchbox"]';
   const PAGE_ROOT = 'html,body,main,#rso,#search,#main,#center_col,[role="main"]';
+  const LOCAL_DETAILS = '[data-attrid^="kc:/local"],[data-attrid^="kc:/location"],[data-local-attribute],a[href^="tel:"],a[href^="/maps/dir/"],a[href*="google.com/maps/dir/"]';
   const savedDisplay = new WeakMap();
   const displayRewrites = new WeakMap();
   const mutationRecords = [];
@@ -46,6 +48,7 @@ var pruneGenericGoogleFeaturedProductsV672;
   let enabled = false;
   let currentHref = '';
   let currentSearch = '';
+  let stopLocalPreview = null;
   let editing = false;
   let editor = null;
   let editHoldUntil = 0;
@@ -125,6 +128,7 @@ var pruneGenericGoogleFeaturedProductsV672;
     // bypass the JavaScript guards that protect shared page/search shells.
     style.textContent = active + '[' + MARK + ']' +
       '{display:none!important;min-height:0!important;height:0!important;margin:0!important;padding:0!important;border:0!important}' +
+      active + '[' + LOCAL_PENDING + ']{clip-path:inset(50%)!important;pointer-events:none!important}' +
       active + '[' + SHIELD + ']{position:absolute!important;visibility:hidden!important;clip-path:inset(50%)!important;max-width:0!important;max-height:0!important;overflow:hidden!important;pointer-events:none!important}';
     (document.head || document.documentElement).appendChild(style);
   }
@@ -152,6 +156,7 @@ var pruneGenericGoogleFeaturedProductsV672;
     // for the new results even when the browser does not emit focusout.
     const nextSearch = searchIdentity();
     const changedSearch = currentSearch !== nextSearch;
+    if (changedSearch) stopLocalPreview?.();
     if (currentHref && changedSearch) releaseInput();
     currentHref = location.href;
     currentSearch = nextSearch;
@@ -215,8 +220,128 @@ var pruneGenericGoogleFeaturedProductsV672;
     return false;
   }
 
+  // Google may stream the local tabs, the ordinary listings and only then
+  // the photo strip and business actions. Check only the initial mobile view.
+  // A clipped card keeps its layout and its visibility for duplicate indexing.
+  function watchLocalPreview() {
+    const params = new URLSearchParams(location.search);
+    if (!enabled || window.top !== window.self || !params.get('q') || params.get('tbm') ||
+        !/^0?$/.test(params.get('udm') || '') || Number(params.get('start')) !== 0 ||
+        document.readyState !== 'loading' || location.hash) return;
+    const cards = new Set();
+    const protectedUI = LOCAL_DETAILS + ',form,nav,input,textarea,select,[role="search"],[role="tablist"],g-scrolling-carousel';
+    const headingSelector = 'h3,[role="heading"]';
+    const events = ['pagehide', 'pointerdown', 'touchstart', 'keydown', 'focusin', 'scroll'];
+    let frame = 0, tabs = null, settled = 0, deadline = setTimeout(stop, 1600);
+    const changes = new MutationObserver(schedule);
+    function reveal() {
+      for (const card of cards) card.removeAttribute(LOCAL_PENDING);
+      cards.clear();
+    }
+    function stop(event) {
+      if (event?.type === 'scroll' && !scrollY) return;
+      changes.disconnect();
+      clearTimeout(deadline);
+      clearTimeout(settled);
+      cancelAnimationFrame(frame);
+      for (const type of events) window.removeEventListener(type, stop, true);
+      reveal();
+      stopLocalPreview = null;
+    }
+    function findTabs(first) {
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      for (let i = 0, node; i < 320 && (node = walker.nextNode()); i++) {
+        if (node.data.length > 32 || !/^(?:概要|Overview)$/i.test(normalize(node.data))) continue;
+        if (!(node.compareDocumentPosition(first) & Node.DOCUMENT_POSITION_FOLLOWING)) break;
+        let row = node.parentElement;
+        for (let depth = 0; row && depth < 8 && !row.matches(BOUNDARY) && !row.contains(first); depth++, row = row.parentElement) {
+          if (!shortText(row, 160)) break;
+          const labels = document.createTreeWalker(row, NodeFilter.SHOW_TEXT);
+          let photo = false, review = false, item;
+          while ((item = labels.nextNode())) {
+            const label = normalize(item.data);
+            if (/^(写真|Photos)$/i.test(label)) photo = true;
+            if (/^(クチコミ|口コミ|レビュー|Reviews)$/i.test(label)) review = true;
+          }
+          if (!photo || !review) continue;
+          const rect = row.getBoundingClientRect();
+          if (rect.height > 0 && rect.height <= 100 && rect.bottom > 0 && rect.bottom < innerHeight) return row;
+        }
+      }
+      return null;
+    }
+    function check() {
+      frame = 0;
+      const root = document.getElementById('rso') || document.getElementById('search') || document.querySelector('main,#main,[role="main"]');
+      if (!root || !document.body) return;
+      if (innerWidth > 800 || scrollY > 0 || !enabled || inputPaused()) return stop();
+      if (tabs && !tabs.isConnected) return stop();
+      // A previously clipped listing can be repurposed for business actions.
+      for (const card of cards) {
+        if (!card.isConnected || card.querySelector(protectedUI) || card.querySelectorAll(headingSelector).length > 1) {
+          card.removeAttribute(LOCAL_PENDING);
+          cards.delete(card);
+        }
+      }
+      let first = true;
+      for (const heading of root.querySelectorAll(headingSelector)) {
+        const link = heading.closest('a[href]') || heading.querySelector('a[href]');
+        if (!link || !(isExternalLink(link) || link.getAttribute('href').startsWith('/goto?')) ||
+            heading.closest('.generic-autopager-page,[role="tablist"],[hidden],[' + MARK + '],' + AI_ROOT)) continue;
+        const box = heading.getBoundingClientRect();
+        if (!box.height || !box.width) continue;
+        if (first) {
+          first = false;
+          const watching = !!tabs;
+          if (!tabs) tabs = findTabs(heading);
+          if (!tabs) return stop();
+          const gap = box.top - tabs.getBoundingClientRect().bottom;
+          // Photos/actions are never clipped. Wait for the replacement pass
+          // before exposing the lower cards, even if a first panel has landed.
+          if (gap < 0 || gap > 140 || Array.from(document.querySelectorAll(LOCAL_DETAILS)).some(node =>
+              (tabs.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING) &&
+              (node.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING) &&
+              node.getClientRects().length)) {
+            if (!watching) return stop();
+            if (!settled) settled = setTimeout(stop, 180);
+            return;
+          }
+          clearTimeout(settled);
+          settled = 0;
+          if (!watching) {
+            clearTimeout(deadline);
+            deadline = setTimeout(stop, 420);
+          }
+        }
+        if (box.top > innerHeight + 120) break;
+        let card = link.contains(heading) ? link : heading;
+        while (!card.matches('article,.MjjYud,.Ww4FFb,[data-snhf]')) {
+          const parent = card.parentElement;
+          if (!parent || parent.matches(BOUNDARY) || parent.contains(tabs) ||
+              parent.querySelector(protectedUI) || parent.querySelectorAll(headingSelector).length > 1) break;
+          card = parent;
+        }
+        if (!cards.has(card) && !card.contains(tabs) && !card.querySelector(protectedUI)) {
+          cards.add(card);
+          card.setAttribute(LOCAL_PENDING, '');
+        }
+      }
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(check);
+    }
+    stopLocalPreview = stop;
+    for (const type of events) window.addEventListener(type, stop, { capture: true, passive: true });
+    changes.observe(document, { subtree: true, childList: true });
+    schedule();
+  }
+
   function eligible(element, strongAI, locationOnly = false) {
     if (!element || !element.isConnected || (element.matches(BOUNDARY) && !(locationOnly && element.matches('#taw,#topstuff'))) || !document.body?.contains(element) || element.closest(locationOnly ? HARD_PROTECTED : PROTECTED)) return false;
+    // A local panel can receive an AI summary or its short error text before
+    // the rest of the business headings. Keep its actions and address in place.
+    if (!locationOnly && !(strongAI && element.matches(AI_CONTAINER)) &&
+        (element.matches(LOCAL_DETAILS) || element.querySelector(LOCAL_DETAILS))) return false;
     // An AI hint must never make a shared page/search container disposable.
     // Citations inside an isolated AI module are still allowed below.
     if (strongAI && element.querySelector(BOUNDARY + ',header,nav,form,input,textarea,select,[role="navigation"],[role="search"]')) return false;
@@ -362,6 +487,7 @@ var pruneGenericGoogleFeaturedProductsV672;
     const module = seed.closest('.MjjYud,section,g-section-with-header');
     if (!module || module === seed || !eligible(module, true)) return seed;
     if (module.querySelector('[data-ssid="lcl_legacy_tile"],.related-question-pair,[jscontroller="Da4hkd"]')) return seed;
+    if (Array.from(module.querySelectorAll('g-scrolling-carousel,video,img,[role="tablist"]')).some(node => !seed.contains(node))) return seed;
     if (Array.from(module.querySelectorAll('h3')).some(h => !seed.contains(h))) return seed;
     return module;
   }
@@ -1076,7 +1202,11 @@ var pruneGenericGoogleFeaturedProductsV672;
     if (!enabled || inputPaused()) { scheduled = false; return; }
     const started = performance.now();
     let count = 0;
-    while (jobs.length && count < 600 && performance.now() - started < 10) {
+    // During initial parsing, one forced layout can consume a whole slice.
+    // Finish a small header batch so nearby notices do not flash while the
+    // next timer waits. Large traversals and post-load edits still yield.
+    const minimum = document.readyState === 'loading' ? 32 : 0;
+    while (jobs.length && count < 600 && (count < minimum || performance.now() - started < 10)) {
       const job = jobs[0];
       if (!job.root.isConnected || inputScope(job.root)) { jobs.shift(); queued.delete(job.root); continue; }
       if (!job.walker) {
@@ -1111,7 +1241,8 @@ var pruneGenericGoogleFeaturedProductsV672;
     const started = performance.now();
     let count = 0;
     const changedGroups = new Set();
-    while (mutationRecords.length && count++ < 80 && performance.now() - started < 8) {
+    const minimum = document.readyState === 'loading' ? 32 : 0;
+    while (mutationRecords.length && count++ < 80 && (count <= minimum || performance.now() - started < 8)) {
       const record = mutationRecords.shift();
       const target = record.target.nodeType === 1 ? record.target : record.target.parentElement;
       if (!target) continue;
@@ -1176,6 +1307,7 @@ var pruneGenericGoogleFeaturedProductsV672;
   addEventListener('pageshow', () => syncRoute(true));
   document.addEventListener('DOMContentLoaded', () => syncRoute(true), { once: true });
   syncRoute(true);
+  watchLocalPreview();
   function scanInitialProductHeadings() {
     if (!featuredEnabled || inputPaused() || !document.body) return;
     for (const seed of featuredLabels(document.body)) inspect(seed);

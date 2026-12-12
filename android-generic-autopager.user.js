@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         Android 汎用オートページャー
 // @namespace    https://example.local/userscripts
-// @version      6.84.0
-// @description  Google検索で結果が残っていないページに区切りだけを追加し、次ページがないのに先読みする問題を修正。Google検索の追加ページで、別ページの折りたたみが閉じる問題、注釈リンクの再読み込み、読み上げ用の説明の取り違えを修正。Googleの追加ページで、映画などの検索結果の見出し・説明・評価・画像が右端に重なる問題を修正。Google検索で結果欄の生成が遅い場合や、掲載先がGoogleの/gotoリンクで渡される場合に次ページの追加が止まる問題を修正。Google追加ページの大きな先頭余白、別ページに向くページ内リンク・入力ラベル、画面幅変更後のグリッドのはみ出しを修正。Googleの追加ページで地図が消えたりボタンのタップ範囲が縮んだりする問題を修正。Google検索の追加ページで、ページ見出しと先頭の検索結果の間に残る大きな空枠を折りたたみます。Google検索のページ追加で、サイト指定・言語・地域などの検索条件が外れる問題を修正。Google検索の連続スクロールで、別の検索語への移動、ページ飛ばし、先頭8リンクの一致や確認画面の文言による誤停止、古いWebViewでの区切り処理エラーを修正。Google検索の画像一覧の下に残る、開閉ボタン付きの価格帯を余白と区切り線ごと非表示にします。Google検索の「その他の画像」の直後に残る空行と価格帯を、リンクやボタンの形式によらずまとめて除去。Google検索の商品欄から取り残された価格帯と空の開閉行を非表示にします。Google検索のレシピ欄を初回・追加ページで非表示にします。「注目されている商品」の2列の商品一覧と「その他の商品」を除去。自動追加する各ページも表示前に処理。Google検索の「注目されている商品」で、横並びのカードと画像付きの価格帯が残る表示を修正。Google検索でページをまたいで同じTikTok動画が2回表示される問題を修正。Googleモバイル検索の追加ページで、結果の間から消えていた背景色を引き継ぎ、複数の結果がひと続きに見える箇所に区切りを追加。Googleの自動追加ページで、同じ枠に並ぶ検索結果の間に灰色の区切りを表示。前のページとリンク先・見出し・本文が一致する通常の検索結果の重複表示を抑制。Googleの連続スクロール時に次ページの準備が追いつかない問題を修正。描画の固定待機と背景情報の二重走査を削除。動画タイトル取得を並行し、スクロール中は遅いタイトル応答でページ全体を止めません。Googleのページ境界でスクロールが止まる待ち時間を軽減。次の1ページを先に準備し、閲覧位置に応じて先読みを継続。検索語の変更・一時停止・画面離脱時の古い結果の追加を防止。Google追加結果の接したカードと、PDF表示・折返し装飾を含むURL行で区切り補修から漏れる条件を修正。既存の余白内で描画し、結果の位置と高さを維持。Googleの同一枠内の検索結果の区切りを補修。自動追加中の末尾案内を整理し、YouTubeの見出しを追加前に確定。Google診断ログ機能を削除。Google追加ページの商品カードの横並び幅、角丸背景、星評価、在庫アイコンとCSSの区切りを保持。大きなページでも表示の引き継ぎを中止せず、非表示部分を省いて処理を分割。Google追加結果の区切り補修が背景色の違いだけで中止される問題を修正。既存の隙間へ明示的に描画し、細い枠線と結果の配置を維持。Google検索の一覧直下に並ぶ結果の区切り欠落を修正。既存の余白へ区切りを描画し、表示間隔を維持。同じ見出し内の親ドメインのサイト名とサブドメインURLの二重計数を修正。Google追加ページの同じ枠内にある独立した検索結果の区切りを補修。サイトURLとリンクから境界を判定し、見出し形式や大きなページにも対応。複数結果を料金から商品1枚にまとめる誤変換を防止。Google検索語の再編集・日本語変換時の重さを修正。入力中の不要な走査を休止し、候補更新とキーボード表示による全結果再走査を除外。長い処理を分割し、検索確定後に自動再開。Google検索が白いままになる不具合を修正。表示設定の書き換え競合を制限し、ページ全体・検索欄・結果一覧の誤非表示を防止。補正案内・現在地帯・AI概要の非表示を継続。Google追加ページの動画・商品・記事カードの表示崩れを修正。取得元の配置・配色・非表示状態を引き継ぎ、画像・再生ボタン・説明文の重なりと記事の誤変換を防止。服ブランド一覧のスクロール負荷を削減。商品詳細の誤ページ探索防止・CITYHILLサムネイルのタップ補助。Yahooリアルタイム検索の「もっと見る」をスクロールで自動読込。公式ボタン利用・二重読込防止・エラー時の手動操作を維持。CITYHILLのpno実リンク・表示枠なし要素・取得先レイアウト照合を修正。追加失敗時は商品末尾の実リンクへ自動遷移。現在ページ番号の長押しでローカル診断。CITYHILL予約一覧の検索URL型ページ送り・番号のみ/装飾矢印・色違いcc・商品末尾/内部スクロール検知を修正。CITYHILL検索一覧のスマホ用URL・相対商品リンク・ページナビ・JS式次ページ・遅延描画・取得失敗時の再試行に対応。PAL CLOSET・atomicboxx・CITYHILL商品一覧の自動ページ追加。色違い維持・複数検索条件・動的商品表示に対応。Rlab store（ROJITA）の商品一覧末尾で次ページを自動追加。専用ページ送り・data-layzr画像・重複防止・最終ページ判定に対応。汎用オートページャー。固定URLからの直接更新に対応。Google追加ページ内の全商品カードを価格要素から特定し、実ページ配色の隔離レイアウトと検索結果区切りで重なり・色ずれ・連結表示を防止。「他の人はこちらも検索」非表示、YouTube原題復元・複数画像対策、PimEyes全画面日本語化・Android画像選択のフォーカス不具合修正、Yahooニュース全文表示・一覧限定UA・記事動画のEdge互換UAと公式プレイヤー準備までの前面サムネ表示・ニュース一覧先行描画と初期監視軽量化・初回一括整理による高速表示・可変案内枠非表示・記事一覧の画像拡大崩れ防止・リアルタイム検索上部キャンペーン枠非表示、スマホダイジェスト・Buzzap専用の解析完了待機・定期監視・3経路取得・継続再試行対応、Buzzapのフォロー案内枠を丸ごと非表示。
+// @version      6.85.0
+// @description  Googleの店舗検索で写真や地図の前に通常の検索結果が一瞬表示される現象を軽減。AI概要と一緒に店舗情報が消える問題を修正。Google検索で結果が残っていないページに区切りだけを追加し、次ページがないのに先読みする問題を修正。Google検索の追加ページで、別ページの折りたたみが閉じる問題、注釈リンクの再読み込み、読み上げ用の説明の取り違えを修正。Googleの追加ページで、映画などの検索結果の見出し・説明・評価・画像が右端に重なる問題を修正。Google検索で結果欄の生成が遅い場合や、掲載先がGoogleの/gotoリンクで渡される場合に次ページの追加が止まる問題を修正。Google追加ページの大きな先頭余白、別ページに向くページ内リンク・入力ラベル、画面幅変更後のグリッドのはみ出しを修正。Googleの追加ページで地図が消えたりボタンのタップ範囲が縮んだりする問題を修正。Google検索の追加ページで、ページ見出しと先頭の検索結果の間に残る大きな空枠を折りたたみます。Google検索のページ追加で、サイト指定・言語・地域などの検索条件が外れる問題を修正。Google検索の連続スクロールで、別の検索語への移動、ページ飛ばし、先頭8リンクの一致や確認画面の文言による誤停止、古いWebViewでの区切り処理エラーを修正。Google検索の画像一覧の下に残る、開閉ボタン付きの価格帯を余白と区切り線ごと非表示にします。Google検索の「その他の画像」の直後に残る空行と価格帯を、リンクやボタンの形式によらずまとめて除去。Google検索の商品欄から取り残された価格帯と空の開閉行を非表示にします。Google検索のレシピ欄を初回・追加ページで非表示にします。「注目されている商品」の2列の商品一覧と「その他の商品」を除去。自動追加する各ページも表示前に処理。Google検索の「注目されている商品」で、横並びのカードと画像付きの価格帯が残る表示を修正。Google検索でページをまたいで同じTikTok動画が2回表示される問題を修正。Googleモバイル検索の追加ページで、結果の間から消えていた背景色を引き継ぎ、複数の結果がひと続きに見える箇所に区切りを追加。Googleの自動追加ページで、同じ枠に並ぶ検索結果の間に灰色の区切りを表示。前のページとリンク先・見出し・本文が一致する通常の検索結果の重複表示を抑制。Googleの連続スクロール時に次ページの準備が追いつかない問題を修正。描画の固定待機と背景情報の二重走査を削除。動画タイトル取得を並行し、スクロール中は遅いタイトル応答でページ全体を止めません。Googleのページ境界でスクロールが止まる待ち時間を軽減。次の1ページを先に準備し、閲覧位置に応じて先読みを継続。検索語の変更・一時停止・画面離脱時の古い結果の追加を防止。Google追加結果の接したカードと、PDF表示・折返し装飾を含むURL行で区切り補修から漏れる条件を修正。既存の余白内で描画し、結果の位置と高さを維持。Googleの同一枠内の検索結果の区切りを補修。自動追加中の末尾案内を整理し、YouTubeの見出しを追加前に確定。Google診断ログ機能を削除。Google追加ページの商品カードの横並び幅、角丸背景、星評価、在庫アイコンとCSSの区切りを保持。大きなページでも表示の引き継ぎを中止せず、非表示部分を省いて処理を分割。Google追加結果の区切り補修が背景色の違いだけで中止される問題を修正。既存の隙間へ明示的に描画し、細い枠線と結果の配置を維持。Google検索の一覧直下に並ぶ結果の区切り欠落を修正。既存の余白へ区切りを描画し、表示間隔を維持。同じ見出し内の親ドメインのサイト名とサブドメインURLの二重計数を修正。Google追加ページの同じ枠内にある独立した検索結果の区切りを補修。サイトURLとリンクから境界を判定し、見出し形式や大きなページにも対応。複数結果を料金から商品1枚にまとめる誤変換を防止。Google検索語の再編集・日本語変換時の重さを修正。入力中の不要な走査を休止し、候補更新とキーボード表示による全結果再走査を除外。長い処理を分割し、検索確定後に自動再開。Google検索が白いままになる不具合を修正。表示設定の書き換え競合を制限し、ページ全体・検索欄・結果一覧の誤非表示を防止。補正案内・現在地帯・AI概要の非表示を継続。Google追加ページの動画・商品・記事カードの表示崩れを修正。取得元の配置・配色・非表示状態を引き継ぎ、画像・再生ボタン・説明文の重なりと記事の誤変換を防止。服ブランド一覧のスクロール負荷を削減。商品詳細の誤ページ探索防止・CITYHILLサムネイルのタップ補助。Yahooリアルタイム検索の「もっと見る」をスクロールで自動読込。公式ボタン利用・二重読込防止・エラー時の手動操作を維持。CITYHILLのpno実リンク・表示枠なし要素・取得先レイアウト照合を修正。追加失敗時は商品末尾の実リンクへ自動遷移。現在ページ番号の長押しでローカル診断。CITYHILL予約一覧の検索URL型ページ送り・番号のみ/装飾矢印・色違いcc・商品末尾/内部スクロール検知を修正。CITYHILL検索一覧のスマホ用URL・相対商品リンク・ページナビ・JS式次ページ・遅延描画・取得失敗時の再試行に対応。PAL CLOSET・atomicboxx・CITYHILL商品一覧の自動ページ追加。色違い維持・複数検索条件・動的商品表示に対応。Rlab store（ROJITA）の商品一覧末尾で次ページを自動追加。専用ページ送り・data-layzr画像・重複防止・最終ページ判定に対応。汎用オートページャー。固定URLからの直接更新に対応。Google追加ページ内の全商品カードを価格要素から特定し、実ページ配色の隔離レイアウトと検索結果区切りで重なり・色ずれ・連結表示を防止。「他の人はこちらも検索」非表示、YouTube原題復元・複数画像対策、PimEyes全画面日本語化・Android画像選択のフォーカス不具合修正、Yahooニュース全文表示・一覧限定UA・記事動画のEdge互換UAと公式プレイヤー準備までの前面サムネ表示・ニュース一覧先行描画と初期監視軽量化・初回一括整理による高速表示・可変案内枠非表示・記事一覧の画像拡大崩れ防止・リアルタイム検索上部キャンペーン枠非表示、スマホダイジェスト・Buzzap専用の解析完了待機・定期監視・3経路取得・継続再試行対応、Buzzapのフォロー案内枠を丸ごと非表示。
 // @downloadURL  https://hiro191u3n2.github.io/android-autopager-update/android-generic-autopager.user.js
 // @updateURL    https://hiro191u3n2.github.io/android-autopager-update/android-generic-autopager.meta.js
 // @homepageURL  https://hiro191u3n2.github.io/android-autopager-update/
@@ -34,6 +34,7 @@ var pruneGenericGoogleFeaturedProductsV672;
   const ACTIVE = 'data-generic-google-cleanup-active-v648';
   const STYLE_ID = 'generic-google-cleanup-style-v648';
   const SHIELD = 'data-generic-google-cleanup-shield-v648';
+  const LOCAL_PENDING = 'data-generic-google-local-pending';
   const BOUNDARY = 'html,body,main,#rso,#search,#main,#center_col,#taw,#topstuff,[role="main"]';
   // .g and .tF2Cxc are reused for UI wrappers on mobile; only real linked
   // result headings protect a result card. Notices can precede #search/#rso.
@@ -56,6 +57,7 @@ var pruneGenericGoogleFeaturedProductsV672;
   const INPUT_SCOPE = 'input,textarea,select,[contenteditable]:not([contenteditable="false"]),[role="searchbox"],[role="combobox"],[role="listbox"],[role="option"]';
   const EDITOR = 'input:not([type="hidden"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]),textarea,[contenteditable]:not([contenteditable="false"]),[role="searchbox"]';
   const PAGE_ROOT = 'html,body,main,#rso,#search,#main,#center_col,[role="main"]';
+  const LOCAL_DETAILS = '[data-attrid^="kc:/local"],[data-attrid^="kc:/location"],[data-local-attribute],a[href^="tel:"],a[href^="/maps/dir/"],a[href*="google.com/maps/dir/"]';
   const savedDisplay = new WeakMap();
   const displayRewrites = new WeakMap();
   const mutationRecords = [];
@@ -66,6 +68,7 @@ var pruneGenericGoogleFeaturedProductsV672;
   let enabled = false;
   let currentHref = '';
   let currentSearch = '';
+  let stopLocalPreview = null;
   let editing = false;
   let editor = null;
   let editHoldUntil = 0;
@@ -145,6 +148,7 @@ var pruneGenericGoogleFeaturedProductsV672;
     // bypass the JavaScript guards that protect shared page/search shells.
     style.textContent = active + '[' + MARK + ']' +
       '{display:none!important;min-height:0!important;height:0!important;margin:0!important;padding:0!important;border:0!important}' +
+      active + '[' + LOCAL_PENDING + ']{clip-path:inset(50%)!important;pointer-events:none!important}' +
       active + '[' + SHIELD + ']{position:absolute!important;visibility:hidden!important;clip-path:inset(50%)!important;max-width:0!important;max-height:0!important;overflow:hidden!important;pointer-events:none!important}';
     (document.head || document.documentElement).appendChild(style);
   }
@@ -172,6 +176,7 @@ var pruneGenericGoogleFeaturedProductsV672;
     // for the new results even when the browser does not emit focusout.
     const nextSearch = searchIdentity();
     const changedSearch = currentSearch !== nextSearch;
+    if (changedSearch) stopLocalPreview?.();
     if (currentHref && changedSearch) releaseInput();
     currentHref = location.href;
     currentSearch = nextSearch;
@@ -235,8 +240,128 @@ var pruneGenericGoogleFeaturedProductsV672;
     return false;
   }
 
+  // Google may stream the local tabs, the ordinary listings and only then
+  // the photo strip and business actions. Check only the initial mobile view.
+  // A clipped card keeps its layout and its visibility for duplicate indexing.
+  function watchLocalPreview() {
+    const params = new URLSearchParams(location.search);
+    if (!enabled || window.top !== window.self || !params.get('q') || params.get('tbm') ||
+        !/^0?$/.test(params.get('udm') || '') || Number(params.get('start')) !== 0 ||
+        document.readyState !== 'loading' || location.hash) return;
+    const cards = new Set();
+    const protectedUI = LOCAL_DETAILS + ',form,nav,input,textarea,select,[role="search"],[role="tablist"],g-scrolling-carousel';
+    const headingSelector = 'h3,[role="heading"]';
+    const events = ['pagehide', 'pointerdown', 'touchstart', 'keydown', 'focusin', 'scroll'];
+    let frame = 0, tabs = null, settled = 0, deadline = setTimeout(stop, 1600);
+    const changes = new MutationObserver(schedule);
+    function reveal() {
+      for (const card of cards) card.removeAttribute(LOCAL_PENDING);
+      cards.clear();
+    }
+    function stop(event) {
+      if (event?.type === 'scroll' && !scrollY) return;
+      changes.disconnect();
+      clearTimeout(deadline);
+      clearTimeout(settled);
+      cancelAnimationFrame(frame);
+      for (const type of events) window.removeEventListener(type, stop, true);
+      reveal();
+      stopLocalPreview = null;
+    }
+    function findTabs(first) {
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      for (let i = 0, node; i < 320 && (node = walker.nextNode()); i++) {
+        if (node.data.length > 32 || !/^(?:概要|Overview)$/i.test(normalize(node.data))) continue;
+        if (!(node.compareDocumentPosition(first) & Node.DOCUMENT_POSITION_FOLLOWING)) break;
+        let row = node.parentElement;
+        for (let depth = 0; row && depth < 8 && !row.matches(BOUNDARY) && !row.contains(first); depth++, row = row.parentElement) {
+          if (!shortText(row, 160)) break;
+          const labels = document.createTreeWalker(row, NodeFilter.SHOW_TEXT);
+          let photo = false, review = false, item;
+          while ((item = labels.nextNode())) {
+            const label = normalize(item.data);
+            if (/^(写真|Photos)$/i.test(label)) photo = true;
+            if (/^(クチコミ|口コミ|レビュー|Reviews)$/i.test(label)) review = true;
+          }
+          if (!photo || !review) continue;
+          const rect = row.getBoundingClientRect();
+          if (rect.height > 0 && rect.height <= 100 && rect.bottom > 0 && rect.bottom < innerHeight) return row;
+        }
+      }
+      return null;
+    }
+    function check() {
+      frame = 0;
+      const root = document.getElementById('rso') || document.getElementById('search') || document.querySelector('main,#main,[role="main"]');
+      if (!root || !document.body) return;
+      if (innerWidth > 800 || scrollY > 0 || !enabled || inputPaused()) return stop();
+      if (tabs && !tabs.isConnected) return stop();
+      // A previously clipped listing can be repurposed for business actions.
+      for (const card of cards) {
+        if (!card.isConnected || card.querySelector(protectedUI) || card.querySelectorAll(headingSelector).length > 1) {
+          card.removeAttribute(LOCAL_PENDING);
+          cards.delete(card);
+        }
+      }
+      let first = true;
+      for (const heading of root.querySelectorAll(headingSelector)) {
+        const link = heading.closest('a[href]') || heading.querySelector('a[href]');
+        if (!link || !(isExternalLink(link) || link.getAttribute('href').startsWith('/goto?')) ||
+            heading.closest('.generic-autopager-page,[role="tablist"],[hidden],[' + MARK + '],' + AI_ROOT)) continue;
+        const box = heading.getBoundingClientRect();
+        if (!box.height || !box.width) continue;
+        if (first) {
+          first = false;
+          const watching = !!tabs;
+          if (!tabs) tabs = findTabs(heading);
+          if (!tabs) return stop();
+          const gap = box.top - tabs.getBoundingClientRect().bottom;
+          // Photos/actions are never clipped. Wait for the replacement pass
+          // before exposing the lower cards, even if a first panel has landed.
+          if (gap < 0 || gap > 140 || Array.from(document.querySelectorAll(LOCAL_DETAILS)).some(node =>
+              (tabs.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING) &&
+              (node.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING) &&
+              node.getClientRects().length)) {
+            if (!watching) return stop();
+            if (!settled) settled = setTimeout(stop, 180);
+            return;
+          }
+          clearTimeout(settled);
+          settled = 0;
+          if (!watching) {
+            clearTimeout(deadline);
+            deadline = setTimeout(stop, 420);
+          }
+        }
+        if (box.top > innerHeight + 120) break;
+        let card = link.contains(heading) ? link : heading;
+        while (!card.matches('article,.MjjYud,.Ww4FFb,[data-snhf]')) {
+          const parent = card.parentElement;
+          if (!parent || parent.matches(BOUNDARY) || parent.contains(tabs) ||
+              parent.querySelector(protectedUI) || parent.querySelectorAll(headingSelector).length > 1) break;
+          card = parent;
+        }
+        if (!cards.has(card) && !card.contains(tabs) && !card.querySelector(protectedUI)) {
+          cards.add(card);
+          card.setAttribute(LOCAL_PENDING, '');
+        }
+      }
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(check);
+    }
+    stopLocalPreview = stop;
+    for (const type of events) window.addEventListener(type, stop, { capture: true, passive: true });
+    changes.observe(document, { subtree: true, childList: true });
+    schedule();
+  }
+
   function eligible(element, strongAI, locationOnly = false) {
     if (!element || !element.isConnected || (element.matches(BOUNDARY) && !(locationOnly && element.matches('#taw,#topstuff'))) || !document.body?.contains(element) || element.closest(locationOnly ? HARD_PROTECTED : PROTECTED)) return false;
+    // A local panel can receive an AI summary or its short error text before
+    // the rest of the business headings. Keep its actions and address in place.
+    if (!locationOnly && !(strongAI && element.matches(AI_CONTAINER)) &&
+        (element.matches(LOCAL_DETAILS) || element.querySelector(LOCAL_DETAILS))) return false;
     // An AI hint must never make a shared page/search container disposable.
     // Citations inside an isolated AI module are still allowed below.
     if (strongAI && element.querySelector(BOUNDARY + ',header,nav,form,input,textarea,select,[role="navigation"],[role="search"]')) return false;
@@ -382,6 +507,7 @@ var pruneGenericGoogleFeaturedProductsV672;
     const module = seed.closest('.MjjYud,section,g-section-with-header');
     if (!module || module === seed || !eligible(module, true)) return seed;
     if (module.querySelector('[data-ssid="lcl_legacy_tile"],.related-question-pair,[jscontroller="Da4hkd"]')) return seed;
+    if (Array.from(module.querySelectorAll('g-scrolling-carousel,video,img,[role="tablist"]')).some(node => !seed.contains(node))) return seed;
     if (Array.from(module.querySelectorAll('h3')).some(h => !seed.contains(h))) return seed;
     return module;
   }
@@ -1096,7 +1222,11 @@ var pruneGenericGoogleFeaturedProductsV672;
     if (!enabled || inputPaused()) { scheduled = false; return; }
     const started = performance.now();
     let count = 0;
-    while (jobs.length && count < 600 && performance.now() - started < 10) {
+    // During initial parsing, one forced layout can consume a whole slice.
+    // Finish a small header batch so nearby notices do not flash while the
+    // next timer waits. Large traversals and post-load edits still yield.
+    const minimum = document.readyState === 'loading' ? 32 : 0;
+    while (jobs.length && count < 600 && (count < minimum || performance.now() - started < 10)) {
       const job = jobs[0];
       if (!job.root.isConnected || inputScope(job.root)) { jobs.shift(); queued.delete(job.root); continue; }
       if (!job.walker) {
@@ -1131,7 +1261,8 @@ var pruneGenericGoogleFeaturedProductsV672;
     const started = performance.now();
     let count = 0;
     const changedGroups = new Set();
-    while (mutationRecords.length && count++ < 80 && performance.now() - started < 8) {
+    const minimum = document.readyState === 'loading' ? 32 : 0;
+    while (mutationRecords.length && count++ < 80 && (count <= minimum || performance.now() - started < 8)) {
       const record = mutationRecords.shift();
       const target = record.target.nodeType === 1 ? record.target : record.target.parentElement;
       if (!target) continue;
@@ -1196,6 +1327,7 @@ var pruneGenericGoogleFeaturedProductsV672;
   addEventListener('pageshow', () => syncRoute(true));
   document.addEventListener('DOMContentLoaded', () => syncRoute(true), { once: true });
   syncRoute(true);
+  watchLocalPreview();
   function scanInitialProductHeadings() {
     if (!featuredEnabled || inputPaused() || !document.body) return;
     for (const seed of featuredLabels(document.body)) inspect(seed);
